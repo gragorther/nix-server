@@ -6,18 +6,51 @@
   config,
   lib,
   pkgs,
+  modulesPath,
   ...
 }:
 
 {
-  networking.hostName = "gregtech.eu";
   imports = [
-    # Include the results of the hardware scan.
-    ./hardware-configuration.nix
+    (modulesPath + "/installer/scan/not-detected.nix")
+    (modulesPath + "/profiles/qemu-guest.nix")
+    ./disk-config.nix
   ];
 
+  services.openssh = {
+    enable = true;
+    settings = {
+      PasswordAuthentication = false;
+      PermitRootLogin = false;
+      KbdInteractiveAuthentication = false;
+    };
+  };
+  console = {
+    font = "Lat2-Terminus16";
+    keyMap = "si";
+  };
+  users.users.gregor = {
+    openssh.authorizedKeys.keys = [
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOGCswLCrqGkiGXs+DXBPZ+K4xi/7a0sTxXJ2gGaoKEt gregor@gregor"
+    ];
+    isNormalUser = true;
+    description = "Gregor Podjed";
+    extraGroups = [ "wheel" ]; # Enable ‘sudo’ for the user.
+    initialPassword = "temp";
+  };
+  networking.hostName = "netcup";
+  # imports = [
+  #   # Include the results of the hardware scan.
+  #   ./hardware-configuration.nix
+  # ];
+
   # Use the GRUB 2 boot loader.
-  boot.loader.grub.enable = true;
+  boot.loader.grub = {
+    enable = true;
+    efiSupport = true;
+    efiInstallAsRemovable = true;
+  };
+
   # boot.loader.grub.efiSupport = true;
   # boot.loader.grub.efiInstallAsRemovable = true;
   # boot.loader.efi.efiSysMountPoint = "/boot/efi";
@@ -27,7 +60,7 @@
   # networking.hostName = "nixos"; # Define your hostname.
 
   # Configure network connections interactively with nmcli or nmtui.
-  networking.networkmanager.enable = true;
+  #networking.networkmanager.enable = true;
 
   # Set your time zone.
   # time.timeZone = "Europe/Amsterdam";
@@ -124,6 +157,6 @@
   # and migrated your data accordingly.
   #
   # For more information, see `man configuration.nix` or https://nixos.org/manual/nixos/stable/options#opt-system.stateVersion .
-  system.stateVersion = "27.05"; # Did you read the comment?
+  system.stateVersion = "26.11"; # Did you read the comment?
 
 }
