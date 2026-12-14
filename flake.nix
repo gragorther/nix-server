@@ -9,6 +9,7 @@
       nixpkgs,
       disko,
       nixos-facter-modules,
+
       ...
     }:
     let
@@ -21,8 +22,9 @@
         modules = [
           disko.nixosModules.disko
           ./configuration.nix
-          ./hardware-configuration.nix
-        ];
+
+        ]
+        ++ pkgs.lib.optional (builtins.pathExists ./hardware-configuration.nix) ./hardware-configuration.nix;
       };
       # tested with 2GB/2CPU droplet, 1GB droplets do not have enough RAM for kexec
 

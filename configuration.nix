@@ -3,14 +3,22 @@
 # https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
 
 {
-  config,
-  lib,
+
   pkgs,
   modulesPath,
   ...
 }:
 
 {
+  virtualisation.vmVariant = {
+    virtualisation = {
+      memorySize = 4096;
+      cores = 2;
+    };
+
+  };
+  environment.systemPackages = with pkgs; [ fastfetch ];
+
   imports = [
     (modulesPath + "/installer/scan/not-detected.nix")
     (modulesPath + "/profiles/qemu-guest.nix")
@@ -21,13 +29,13 @@
     enable = true;
     settings = {
       PasswordAuthentication = false;
-      PermitRootLogin = false;
+      PermitRootLogin = "no";
       KbdInteractiveAuthentication = false;
     };
   };
   console = {
     font = "Lat2-Terminus16";
-    keyMap = "si";
+    keyMap = "slovene";
   };
   users.users.gregor = {
     openssh.authorizedKeys.keys = [
@@ -50,7 +58,8 @@
     efiSupport = true;
     efiInstallAsRemovable = true;
   };
-
+  # Set your time zone.
+  time.timeZone = "Europe/Ljubljana";
   # boot.loader.grub.efiSupport = true;
   # boot.loader.grub.efiInstallAsRemovable = true;
   # boot.loader.efi.efiSysMountPoint = "/boot/efi";
@@ -61,9 +70,6 @@
 
   # Configure network connections interactively with nmcli or nmtui.
   #networking.networkmanager.enable = true;
-
-  # Set your time zone.
-  # time.timeZone = "Europe/Amsterdam";
 
   # Configure network proxy if necessary
   # networking.proxy.default = "http://user:password@proxy:port/";
