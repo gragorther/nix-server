@@ -8,8 +8,22 @@
   modulesPath,
   ...
 }:
-
+let
+  lib = pkgs.lib;
+  TCPandUDPports = [
+    443
+    25565
+  ];
+in
 {
+  networking.firewall.enable = true;
+  networking.firewall.allowedTCPPorts = [
+    80
+    22
+  ]
+  ++ TCPandUDPports;
+  networking.firewall.allowedUDPPorts = TCPandUDPports;
+
   virtualisation.vmVariant = {
     virtualisation = {
       memorySize = 4096;
@@ -17,13 +31,18 @@
     };
 
   };
-  environment.systemPackages = with pkgs; [ fastfetch ];
+
+  environment.systemPackages = with pkgs; [
+    fastfetch
+    sops
+  ];
 
   imports = [
     (modulesPath + "/installer/scan/not-detected.nix")
     (modulesPath + "/profiles/qemu-guest.nix")
     ./disk-config.nix
-  ];
+  ]
+  ++ lib.filesystem.listFilesRecursive ./modules;
 
   services.openssh = {
     enable = true;
