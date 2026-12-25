@@ -1,4 +1,4 @@
-{ config, lib, ... }:
+{ config, ... }:
 let
   fqdn = "matrix.gregtech.eu";
   baseUrl = "https://${fqdn}/";
