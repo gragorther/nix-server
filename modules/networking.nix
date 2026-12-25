@@ -26,7 +26,8 @@ in
       "2a03:4000:8000::fce6"
     ];
     hostName = "netcup";
-    fqdn = "gregtech.eu";
+    domain = "gregtech.eu";
+    #fqdn = "gregtech.eu";
     firewall = {
       enable = true;
       allowedTCPPorts = [

@@ -1,6 +1,8 @@
 { pkgs, ... }:
 let
-  databases = [ ];
+  databases = [
+    "synapse"
+  ];
 in
 {
   services.postgresql = {
@@ -12,6 +14,9 @@ in
       inherit name;
       ensureDBOwnership = true;
     }) databases;
-
+    identMap = "synapse matrix-synapse synapse";
+    authentication = ''
+      local synapse synapse peer map=synapse
+    '';
   };
 }

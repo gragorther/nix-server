@@ -11,7 +11,10 @@
 }:
 
 {
-
+  nix.settings.experimental-features = [
+    "nix-command"
+    "flakes"
+  ];
   virtualisation.vmVariant = {
     services.nginx.virtualHosts."vaultwarden.gregtech.eu" = {
       enableACME = lib.mkForce false;

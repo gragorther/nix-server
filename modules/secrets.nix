@@ -8,6 +8,13 @@
       "vaultwarden.service"
     ];
   };
+  sops.secrets.synapse-extra-config = {
+    key = "synapse-extra-config";
+    format = "yaml";
+    mode = "0400";
+    owner = "matrix-synapse";
+    group = "matrix-synapse";
+  };
 
   sops = {
     defaultSopsFile = "/etc/secrets.yaml";
