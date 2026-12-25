@@ -1,9 +1,11 @@
 {
-  inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
-  inputs.disko.url = "github:nix-community/disko";
-  inputs.disko.inputs.nixpkgs.follows = "nixpkgs";
   #inputs.nixos-facter-modules.url = "github:numtide/nixos-facter-modules";
   inputs = {
+    nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
+    disko = {
+      url = "github:nix-community/disko";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     sops-nix = {
       url = "github:mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -19,7 +21,6 @@
     }:
     let
       system = "x86_64-linux";
-      pkgs = import nixpkgs { inherit system; };
     in
     {
       nixosConfigurations.netcup = nixpkgs.lib.nixosSystem {
@@ -28,8 +29,8 @@
           disko.nixosModules.disko
           ./configuration.nix
           sops-nix.nixosModules.sops
-        ]
-        ++ pkgs.lib.optional (builtins.pathExists ./hardware-configuration.nix) ./hardware-configuration.nix;
+          ./hardware-configuration.nix
+        ];
       };
       # tested with 2GB/2CPU droplet, 1GB droplets do not have enough RAM for kexec
 

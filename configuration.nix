@@ -9,20 +9,8 @@
   modulesPath,
   ...
 }:
-let
-  TCPandUDPports = [
-    443
-    25565
-  ];
-in
+
 {
-  networking.firewall.enable = true;
-  networking.firewall.allowedTCPPorts = [
-    80
-    22
-  ]
-  ++ TCPandUDPports;
-  networking.firewall.allowedUDPPorts = TCPandUDPports;
 
   virtualisation.vmVariant = {
     services.nginx.virtualHosts."vaultwarden.gregtech.eu" = {
@@ -60,6 +48,9 @@ in
     font = "Lat2-Terminus16";
     keyMap = "slovene";
   };
+
+  security.sudo.wheelNeedsPassword = false;
+
   users.users.gregor = {
     openssh.authorizedKeys.keys = [
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOGCswLCrqGkiGXs+DXBPZ+K4xi/7a0sTxXJ2gGaoKEt gregor@gregor"
@@ -69,7 +60,6 @@ in
     extraGroups = [ "wheel" ]; # Enable ‘sudo’ for the user.
     initialPassword = "temp";
   };
-  networking.hostName = "netcup";
   # imports = [
   #   # Include the results of the hardware scan.
   #   ./hardware-configuration.nix
@@ -78,8 +68,8 @@ in
   # Use the GRUB 2 boot loader.
   boot.loader.grub = {
     enable = true;
-    efiSupport = true;
-    efiInstallAsRemovable = true;
+    #device = "/dev/vda";
+    efiSupport = false;
   };
   # Set your time zone.
   time.timeZone = "Europe/Ljubljana";
