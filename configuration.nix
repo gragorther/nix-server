@@ -5,11 +5,11 @@
 {
 
   pkgs,
+  lib,
   modulesPath,
   ...
 }:
 let
-  lib = pkgs.lib;
   TCPandUDPports = [
     443
     25565
@@ -25,6 +25,10 @@ in
   networking.firewall.allowedUDPPorts = TCPandUDPports;
 
   virtualisation.vmVariant = {
+    services.nginx.virtualHosts."vaultwarden.gregtech.eu" = {
+      enableACME = lib.mkForce false;
+      forceSSL = lib.mkForce false;
+    };
     virtualisation = {
       memorySize = 4096;
       cores = 2;
