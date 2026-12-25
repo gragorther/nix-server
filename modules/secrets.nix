@@ -15,6 +15,13 @@
     owner = "matrix-synapse";
     group = "matrix-synapse";
   };
+  sops.secrets.zipline-env = {
+    key = "zipline-env";
+    format = "yaml";
+    mode = "0400";
+    owner = "root";
+    group = "root";
+  };
 
   sops = {
     defaultSopsFile = "/etc/secrets.yaml";

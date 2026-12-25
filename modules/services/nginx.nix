@@ -1,7 +1,7 @@
 { lib, ... }:
 let
   services = {
-    # dav = 5232;
+    bin = 3000;
   };
 in
 {

@@ -30,6 +30,7 @@
   environment.systemPackages = with pkgs; [
     fastfetch
     sops
+    ssh-to-age
   ];
 
   imports = [
