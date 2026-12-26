@@ -27,7 +27,7 @@
           "http://127.0.0.1:8536";
       }
     '';
-
+    virtualHosts."gregtech.eu".extraConfig = "client_max_body_size 6G;";
     virtualHosts."gregtech.eu".locations."/".extraConfig = lib.mkForce ''
       # Preserve trailing-slash removal.
       rewrite ^(.+)/+$ $1 permanent;
