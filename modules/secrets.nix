@@ -1,6 +1,6 @@
 {
+  sops.defaultSopsFormat = "yaml";
   sops.secrets.vaultwarden-env = {
-    format = "yaml";
     key = "vaultwarden-env";
     mode = "0400";
 
@@ -10,18 +10,22 @@
   };
   sops.secrets.synapse-extra-config = {
     key = "synapse-extra-config";
-    format = "yaml";
     mode = "0400";
     owner = "matrix-synapse";
     group = "matrix-synapse";
   };
   sops.secrets.zipline-env = {
     key = "zipline-env";
-    format = "yaml";
     mode = "0400";
     owner = "root";
     group = "root";
   };
+  # sops.secrets.pict-rs-env = {
+  #   key = "pict-rs-env";
+  #   mode = "0400";
+  #   owner = "pict-rs";
+  #   group = "pict-rs";
+  # };
 
   sops = {
     defaultSopsFile = "/etc/secrets.yaml";
