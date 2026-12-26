@@ -20,12 +20,12 @@
     owner = "root";
     group = "root";
   };
-  # sops.secrets.pict-rs-env = {
-  #   key = "pict-rs-env";
-  #   mode = "0400";
-  #   owner = "pict-rs";
-  #   group = "pict-rs";
-  # };
+  sops.secrets.pict-rs-env = {
+    key = "pict-rs-env";
+    mode = "0400";
+    owner = "root";
+    group = "root";
+  };
 
   sops = {
     defaultSopsFile = "/etc/secrets.yaml";

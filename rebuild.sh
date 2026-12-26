@@ -1,0 +1,1 @@
+nixos-rebuild switch --flake .#netcup --build-host gregor@gregtech.eu --target-host gregor@gregtech.eu --sudo --use-substitutes
