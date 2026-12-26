@@ -8,15 +8,27 @@ in
   networking = {
     useDHCP = false;
 
-    interfaces.eth0.ipv4.addresses = [
-      {
-        address = "159.195.63.29";
-        prefixLength = 22;
-      }
-    ];
+    interfaces.eth0 = {
+      ipv4.addresses = [
+        {
+          address = "159.195.63.29";
+          prefixLength = 22;
+        }
+      ];
+      ipv6.addresses = [
+        {
+          address = "2a0a:4cc0:c1:f711::1";
+          prefixLength = 64;
+        }
+      ];
+    };
 
     defaultGateway = {
       address = "159.195.60.1";
+      interface = "eth0";
+    };
+    defaultGateway6 = {
+      address = "fe80::1";
       interface = "eth0";
     };
 
