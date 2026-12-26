@@ -3,6 +3,7 @@ let
   databases = [
     "synapse"
     "pictrs"
+    "ente"
   ];
 in
 {

@@ -26,6 +26,46 @@
     owner = "root";
     group = "root";
   };
+  sops.secrets.ente-key = {
+    key = "ente/key";
+    mode = "0400";
+    owner = "ente";
+    group = "ente";
+  };
+
+  sops.secrets.ente-secret = {
+    key = "ente/secret";
+    mode = "0400";
+    owner = "ente";
+    group = "ente";
+  };
+
+  sops.secrets = {
+    ente-encryption-key = {
+      key = "ente/encryption-key";
+      mode = "0400";
+      owner = "ente";
+      group = "ente";
+    };
+    ente-hash-key = {
+      key = "ente/hash-key";
+      mode = "0400";
+      owner = "ente";
+      group = "ente";
+    };
+    ente-jwt-secret = {
+      key = "ente/jwt-secret";
+      mode = "0400";
+      owner = "ente";
+      group = "ente";
+    };
+    ente-smtp-password = {
+      key = "ente/smtp-password";
+      mode = "0400";
+      owner = "ente";
+      group = "ente";
+    };
+  };
 
   sops = {
     defaultSopsFile = "/etc/secrets.yaml";
