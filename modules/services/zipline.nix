@@ -11,5 +11,6 @@
     };
     environmentFiles = [ config.sops.secrets.zipline-env.path ];
   };
+  services.nginx.virtualHosts."bin.gregtech.eu".extraConfig = "client_max_body_size 160G;";
 
 }
