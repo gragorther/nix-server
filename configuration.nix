@@ -29,6 +29,8 @@
   };
 
   environment.systemPackages = with pkgs; [
+    git
+    ncdu
     fastfetch
     sops
     ssh-to-age
