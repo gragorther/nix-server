@@ -2,6 +2,7 @@
 let
   services = {
     bin = 3000;
+    dav = 5232;
   };
 in
 {
