@@ -7,7 +7,7 @@ in
 {
   networking = {
     useDHCP = false;
-
+    enableIPv6 = true;
     interfaces.eth0 = {
       ipv4.addresses = [
         {
