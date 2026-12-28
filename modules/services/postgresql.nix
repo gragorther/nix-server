@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, lib, ... }:
 let
   databases = [
     "synapse"
@@ -23,12 +23,19 @@ in
     identMap = ''
       synapse matrix-synapse synapse
       pict-rs pict-rs pictrs
+
+      superuser_map      root      postgres
+      superuser_map      postgres  postgres
+      # Let other names login as themselves
+      superuser_map      /^(.*)$   \1
     '';
 
     #type   database   user     method   options
-    authentication = ''
+    authentication = lib.mkOverride 10 ''
       local synapse synapse peer map=synapse
       local pictrs pictrs peer map=pict-rs
+
+      local sameuser all peer map=superuser_map
     '';
   };
 }
