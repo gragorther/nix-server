@@ -35,23 +35,26 @@
       proxy_pass $lemmy_upstream;
     '';
   };
-  systemd.services.pict-rs.serviceConfig = {
-    requires = [ "postgresql.service" ];
-    after = [ "postgresql.service" ];
-    # secrets
-    EnvironmentFile = config.sops.secrets.pict-rs-env.path;
+  systemd.services.pict-rs = {
+    requires = [ "postgresql.target" ];
+    after = [ "postgresql.target" ];
+    serviceConfig = {
 
-    Environment =
-      lib.mapAttrsToList
-        (name: value: "${name}=${if builtins.isBool value then lib.boolToString value else toString value}")
-        {
-          PICTRS__STORE__TYPE = "object_storage";
-          PICTRS__STORE__USE_PATH_STYLE = false;
-          PICTRS__MEDIA__RETENTION__VARIANTS = "0d";
-          PICTRS__MEDIA__RETENTION__PROXY = "0d";
-          PICTRS__REPO__TYPE = "postgres";
-          PICTRS__REPO__URL = "postgresql:///pictrs?user=pictrs&host=/run/postgresql";
-        };
+      # secrets
+      EnvironmentFile = config.sops.secrets.pict-rs-env.path;
+
+      Environment =
+        lib.mapAttrsToList
+          (name: value: "${name}=${if builtins.isBool value then lib.boolToString value else toString value}")
+          {
+            PICTRS__STORE__TYPE = "object_storage";
+            PICTRS__STORE__USE_PATH_STYLE = false;
+            PICTRS__MEDIA__RETENTION__VARIANTS = "0d";
+            PICTRS__MEDIA__RETENTION__PROXY = "0d";
+            PICTRS__REPO__TYPE = "postgres";
+            PICTRS__REPO__URL = "postgresql:///pictrs?user=pictrs&host=/run/postgresql";
+          };
+    };
   };
 
 }
