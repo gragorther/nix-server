@@ -11,6 +11,12 @@
 }:
 
 {
+  nix.gc = {
+    dates = "weekly";
+    automatic = true;
+    persistent = true;
+    options = "--delete-older-than +15";
+  };
   nixpkgs.config.allowUnfree = true;
   nix.settings.experimental-features = [
     "nix-command"
