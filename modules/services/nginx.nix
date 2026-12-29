@@ -25,6 +25,7 @@ in
   };
   config = {
     services.nginx = {
+      enableReload = true;
       recommendedTlsSettings = true;
       recommendedOptimisation = true;
       recommendedGzipSettings = true;
