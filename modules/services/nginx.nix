@@ -23,12 +23,23 @@ in
   };
   config = {
     services.nginx = {
+      enable = true;
+      appendHttpConfig = ''
+          add_header_inherit merge;
+          
+          map $scheme $hsts_header {
+            https   "max-age=47336400; includeSubDomains; preload";
+            default "";
+          }
+
+        # 1.5y
+        add_header Strict-Transport-Security $hsts_header always;
+      '';
       enableReload = true;
       recommendedTlsSettings = true;
       recommendedOptimisation = true;
       recommendedGzipSettings = true;
       recommendedProxySettings = true;
-      enable = true;
       clientMaxBodySize = "1G";
       virtualHosts =
         lib.attrsets.mapAttrs' (
