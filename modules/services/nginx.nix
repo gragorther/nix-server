@@ -1,4 +1,4 @@
-{ lib, ... }:
+{ lib, config, ... }:
 let
   services = {
     bin = 3000;
@@ -6,6 +6,23 @@ let
   };
 in
 {
+  # make sure acmeRoot = null for DNS certs
+  options.services.nginx.virtualHosts = lib.mkOption {
+    apply =
+      vhosts:
+      lib.mapAttrs (
+        name: vhost:
+        vhost
+        // {
+          acmeRoot = null;
+        }
+        // lib.optionalAttrs (lib.hasSuffix ".gregtech.eu" name || name == "gregtech.eu") {
+          enableACME = false;
+          useACMEHost = "gregtech.eu";
+          forceSSL = true;
+        }
+      ) vhosts;
+  };
   services.nginx = {
     recommendedTlsSettings = true;
     recommendedOptimisation = true;
@@ -17,8 +34,6 @@ in
       lib.attrsets.mapAttrs' (
         subdomain: port:
         lib.nameValuePair "${subdomain}.gregtech.eu" {
-          enableACME = true;
-          forceSSL = true;
           locations."/" = {
             proxyPass = "http://127.0.0.1:${toString port}";
             proxyWebsockets = true; # needed if you need to use WebSocket
@@ -36,8 +51,8 @@ in
           default = true;
 
           extraConfig = ''
-            ssl_reject_handshake on;
-            return 444;
+            # ssl_reject_handshake on;
+            return 404;
           '';
         };
       };
@@ -47,5 +62,27 @@ in
   security.acme = {
     acceptTerms = true;
     defaults.email = "gregor@gregtech.eu";
+    certs = {
+      "gregtech.eu" = {
+        extraDomainNames = [
+          "gregtech.eu"
+          # "*.ente.gregtech.eu"
+        ]
+        ++
+          builtins.filter
+            (
+              x: (builtins.length (builtins.filter (character: character == ".") (lib.stringToCharacters x))) > 2
+            )
+            (
+              builtins.filter (lib.hasSuffix ".gregtech.eu") (
+                builtins.attrNames config.services.nginx.virtualHosts
+              )
+            );
+        domain = "*.gregtech.eu";
+        group = "nginx";
+        dnsProvider = "infomaniak";
+        environmentFile = config.sops.secrets.dns-challenge.path;
+      };
+    };
   };
 }

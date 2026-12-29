@@ -65,6 +65,12 @@
       owner = "ente";
       group = "ente";
     };
+    dns-challenge = {
+      key = "dns-challenge";
+      mode = "0400";
+      owner = "acme";
+      group = "acme";
+    };
   };
 
   sops = {
