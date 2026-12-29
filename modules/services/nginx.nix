@@ -13,13 +13,11 @@ in
       lib.mapAttrs (
         name: vhost:
         vhost
-        // {
-          acmeRoot = null;
-        }
         // lib.optionalAttrs (lib.hasSuffix ".gregtech.eu" name || name == "gregtech.eu") {
           enableACME = false;
           useACMEHost = "gregtech.eu";
           forceSSL = true;
+          acmeRoot = null;
         }
       ) vhosts;
   };
