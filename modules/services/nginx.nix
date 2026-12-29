@@ -50,6 +50,8 @@ in
         // {
           "_catchall" = {
             default = true;
+            addSSL = true;
+            useACMEHost = "gregtech.eu";
 
             extraConfig = ''
               # ssl_reject_handshake on;
