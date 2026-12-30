@@ -40,6 +40,7 @@ in
       recommendedOptimisation = true;
       recommendedGzipSettings = true;
       recommendedProxySettings = true;
+      recommendedBrotliSettings = true;
       clientMaxBodySize = "1G";
       virtualHosts =
         lib.attrsets.mapAttrs' (

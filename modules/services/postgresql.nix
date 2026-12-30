@@ -24,18 +24,22 @@ in
       synapse matrix-synapse synapse
       pict-rs pict-rs pictrs
 
-      superuser_map      root      postgres
-      superuser_map      postgres  postgres
-      # Let other names login as themselves
-      superuser_map      /^(.*)$   \1
+      superuser_map root postgres
+      superuser_map postgres postgres
     '';
 
-    #type   database   user     method   options
     authentication = lib.mkOverride 10 ''
       local synapse synapse peer map=synapse
       local pictrs pictrs peer map=pict-rs
 
-      local sameuser all peer map=superuser_map
+      # Lemvotes connects to Lemmy's database.
+      local lemmy lemvotes peer
+
+      # Allow root and postgres to log in as the PostgreSQL superuser.
+      local all postgres peer map=superuser_map
+
+      # Allow same-name system users to access same-name databases.
+      local sameuser all peer
     '';
   };
 }

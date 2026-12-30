@@ -10,6 +10,10 @@
       url = "github:mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    lemvotes = {
+      url = "github:gragorther/votes";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -17,6 +21,7 @@
       nixpkgs,
       disko,
       sops-nix,
+      lemvotes,
       ...
     }:
     let
@@ -26,6 +31,7 @@
       nixosConfigurations.netcup = nixpkgs.lib.nixosSystem {
         inherit system;
         modules = [
+          lemvotes.nixosModules.default
           disko.nixosModules.disko
           ./configuration.nix
           sops-nix.nixosModules.sops

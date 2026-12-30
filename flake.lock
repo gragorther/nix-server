@@ -20,6 +20,26 @@
         "type": "github"
       }
     },
+    "lemvotes": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798640350,
+        "narHash": "sha256-XJpmFUVBE8Get860+qzvnNvvT34+t4Et1ea/y5yDTVI=",
+        "owner": "gragorther",
+        "repo": "votes",
+        "rev": "0dfe087d48ce11d750fb610b39bf3b6d07765f37",
+        "type": "github"
+      },
+      "original": {
+        "owner": "gragorther",
+        "repo": "votes",
+        "type": "github"
+      }
+    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1798117420,
@@ -39,6 +59,7 @@
     "root": {
       "inputs": {
         "disko": "disko",
+        "lemvotes": "lemvotes",
         "nixpkgs": "nixpkgs",
         "sops-nix": "sops-nix"
       }
