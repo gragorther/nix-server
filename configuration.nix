@@ -11,6 +11,7 @@
 }:
 
 {
+  services.qemuGuest.enable = true;
   nix.gc = {
     dates = "weekly";
     automatic = true;
@@ -22,17 +23,6 @@
     "nix-command"
     "flakes"
   ];
-  virtualisation.vmVariant = {
-    services.nginx.virtualHosts."vaultwarden.gregtech.eu" = {
-      enableACME = lib.mkForce false;
-      forceSSL = lib.mkForce false;
-    };
-    virtualisation = {
-      memorySize = 4096;
-      cores = 2;
-    };
-
-  };
 
   environment.systemPackages = with pkgs; [
     git
