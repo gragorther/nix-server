@@ -40,6 +40,7 @@
     fastfetch
     sops
     ssh-to-age
+    btop
   ];
 
   imports = [
