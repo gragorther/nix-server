@@ -1,3 +1,18 @@
+{ config, ... }: {
+  services.keycloak = {
+    enable = true;
+    hostname = "auth.${config.networking.domain}";
+    settings = {
+      http-host = "127.0.0.1";
+      http-port = 9472;
+    };
+    initialAdminPassword = "isleufhaoisefuhaspofnapiseufb";
+    database = {
+      type = "postgresql";
+      createLocally = true;
+    };
+  };
+}
 # {
 #   config,
 #   pkgs,
