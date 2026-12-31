@@ -1,0 +1,6 @@
+{
+  services.miniflux = {
+    enable = true;
+
+  };
+}
