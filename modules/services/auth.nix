@@ -3,6 +3,9 @@ let
   domain = "auth.${config.networking.domain}";
 in
 {
+  oidc = {
+    issuer = "https://${domain}/realms/master";
+  };
   services = {
     nginx.virtualHosts."${domain}".locations."/" = {
       proxyPass = "http://${config.services.keycloak.settings.http-host}:${toString config.services.keycloak.settings.http-port}";
