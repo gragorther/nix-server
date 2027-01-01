@@ -11,6 +11,9 @@ in
     enable = true;
     package = pkgs.postgresql_19;
     enableTCPIP = false;
+    settings = {
+      max_connections = 200;
+    };
     ensureDatabases = databases;
     ensureUsers = map (name: {
       inherit name;
