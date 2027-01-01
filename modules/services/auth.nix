@@ -1,15 +1,34 @@
-{ config, ... }: {
-  services.keycloak = {
-    enable = true;
-    hostname = "auth.${config.networking.domain}";
-    settings = {
-      http-host = "127.0.0.1";
-      http-port = 9472;
+{ config, ... }:
+let
+  domain = "auth.${config.networking.domain}";
+in
+{
+  services = {
+    nginx.virtualHosts."${domain}".locations."/" = {
+      proxyPass = "http://${config.services.keycloak.settings.http-host}:${toString config.services.keycloak.settings.http-port}";
+      extraConfig = ''
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+      '';
     };
-    initialAdminPassword = "isleufhaoisefuhaspofnapiseufb";
-    database = {
-      type = "postgresql";
-      createLocally = true;
+    keycloak = {
+      enable = true;
+      settings = {
+        hostname = domain;
+        http-host = "127.0.0.1";
+        http-port = 9472;
+        http-enabled = true;
+
+        proxy-headers = "xforwarded";
+        proxy-trusted-addresses = "127.0.0.1";
+      };
+      #initialAdminPassword = "isleufhaoisefuhaspofnapiseufb";
+      database = {
+        type = "postgresql";
+        createLocally = true;
+      };
     };
   };
 }
