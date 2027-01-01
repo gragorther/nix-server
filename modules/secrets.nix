@@ -71,6 +71,12 @@
       owner = "acme";
       group = "acme";
     };
+    miniflux-client-secret = {
+      key = "miniflux-client-secret";
+      mode = "0400";
+      owner = "root";
+      group = "root";
+    };
   };
 
   sops = {
